@@ -1,0 +1,99 @@
+plugins {
+    id 'net.fabricmc.fabric-loom-remap' version '1.17.21'
+}
+
+version = 'b' + project.build_number
+group = 'com.protoano.manila'
+layout.buildDirectory = file('../build/fb' + project.minecraft_version)
+
+base {
+    archivesName = 'manila-fb' + project.minecraft_version
+}
+
+repositories {
+    mavenCentral()
+}
+
+loom {
+    mods {
+        manila {
+            sourceSet sourceSets.main
+        }
+    }
+    runs {
+        client {
+            runDir '../tests/runtime'
+        }
+    }
+}
+
+dependencies {
+    minecraft 'com.mojang:minecraft:' + project.minecraft_version
+    mappings 'net.fabricmc:yarn:' + project.yarn_mappings + ':v2'
+    modImplementation 'net.fabricmc:fabric-loader:' + project.loader_version
+    def apiVersion = providers.gradleProperty('api_version').getOrElse(project.minecraft_version == '1.20.1' ? '0.92.13+1.20.1' : '0.83.0+1.20')
+    modImplementation 'net.fabricmc.fabric-api:fabric-api:' + apiVersion
+    testImplementation 'org.junit.jupiter:junit-jupiter:5.11.4'
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher:1.11.4'
+}
+
+sourceSets {
+    main {
+        java.setSrcDirs(['common/java', providers.gradleProperty('adapter_source').getOrElse('fabric-1.20') + '/java'])
+        resources.setSrcDirs(['common/resources', providers.gradleProperty('adapter_source').getOrElse('fabric-1.20') + '/resources'])
+    }
+    test {
+        java.setSrcDirs(['../tests/unit/java'])
+        resources.setSrcDirs(['../tests/unit/resources'])
+    }
+}
+
+processResources {
+    inputs.property 'version', project.version
+    inputs.property 'minecraft', project.minecraft_version
+    filesMatching('fabric.mod.json') {
+        expand 'version': '0.1.0+' + project.version, 'minecraft': project.minecraft_version
+    }
+    from('../icon.png') {
+        into 'assets/manila'
+    }
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.release = 17
+    options.encoding = 'UTF-8'
+}
+
+java {
+    withSourcesJar()
+    sourceCompatibility = JavaVersion.VERSION_17
+    targetCompatibility = JavaVersion.VERSION_17
+}
+
+test {
+    useJUnitPlatform()
+}
+
+jar {
+    from('../LICENSE', '../COPYING', '../NOTICE')
+}
+
+tasks.register('copyTestVersion', Copy) {
+    dependsOn tasks.named('check'), tasks.named('remapJar')
+    from tasks.named('remapJar').flatMap {
+        it.archiveFile
+    }
+    into '../test version'
+}
+
+tasks.named('build').configure {
+    dependsOn tasks.named('copyTestVersion')
+}
+
+if (providers.gradleProperty('smokeTest').isPresent()) {
+    apply from: '../tests/smoke/testing.gradle'
+}
+
+if (providers.gradleProperty('bundleProduction').isPresent()) {
+    apply from: '../tests/production/testing.gradle'
+}

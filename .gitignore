@@ -1,0 +1,15 @@
+**/.gradle/
+**/build/
+logs/
+tests/runtime*/
+source/**/run/
+test version/
+github-source/
+.idea/
+.vscode/
+*.iml
+.env
+.env.*
+*.log
+.DS_Store
+Thumbs.db

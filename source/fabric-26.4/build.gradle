@@ -1,0 +1,97 @@
+plugins {
+    id 'net.fabricmc.fabric-loom' version '1.20.1'
+}
+
+version = 'b' + project.build_number
+group = 'com.protoano.manila'
+layout.buildDirectory = file('../../build/fb' + project.minecraft_version)
+
+base {
+    archivesName = 'manila-fb' + project.minecraft_version
+}
+
+repositories {
+    mavenCentral()
+}
+
+loom {
+    mods {
+        manila {
+            sourceSet sourceSets.main
+        }
+    }
+    runs {
+        client {
+            runDir '../../tests/runtime'
+        }
+    }
+}
+
+dependencies {
+    minecraft 'com.mojang:minecraft:' + project.minecraft_version
+    implementation 'net.fabricmc:fabric-loader:' + project.loader_version
+    implementation 'net.fabricmc.fabric-api:fabric-api:' + providers.gradleProperty('api_version').getOrElse('0.169.3+26.4')
+    testImplementation 'org.junit.jupiter:junit-jupiter:5.11.4'
+    testRuntimeOnly 'org.junit.platform:junit-platform-launcher:1.11.4'
+}
+
+sourceSets {
+    main {
+        java.setSrcDirs(['../common/java', providers.gradleProperty('adapter_source').getOrElse('.') + '/java'])
+        resources.setSrcDirs(['../common/resources', providers.gradleProperty('adapter_source').getOrElse('.') + '/resources'])
+    }
+    test {
+        java.setSrcDirs(['../../tests/unit/java'])
+        resources.setSrcDirs(['../../tests/unit/resources'])
+    }
+}
+
+processResources {
+    inputs.property 'version', project.version
+    inputs.property 'minecraft', project.minecraft_version
+    filesMatching('fabric.mod.json') {
+        expand 'version': '0.1.0+' + project.version, 'minecraft': project.minecraft_version
+    }
+    from('../../icon.png') {
+        into 'assets/manila'
+    }
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.release = 25
+    options.encoding = 'UTF-8'
+}
+
+java {
+    withSourcesJar()
+    sourceCompatibility = JavaVersion.VERSION_25
+    targetCompatibility = JavaVersion.VERSION_25
+}
+
+test {
+    useJUnitPlatform()
+}
+
+jar {
+    from('../../LICENSE', '../../COPYING', '../../NOTICE')
+}
+
+tasks.register('copyTestVersion', Copy) {
+    dependsOn tasks.named('check'), tasks.named('jar')
+    from tasks.named('jar').flatMap {
+        it.archiveFile
+    }
+    into '../../test version'
+}
+
+tasks.named('build').configure {
+    dependsOn tasks.named('copyTestVersion')
+}
+
+if (providers.gradleProperty('smokeTest').isPresent()) {
+    apply from: '../../tests/smoke26/testing.gradle'
+}
+
+if (providers.gradleProperty('bundleProduction').isPresent()) {
+    apply from: '../../tests/production/testing.gradle'
+}

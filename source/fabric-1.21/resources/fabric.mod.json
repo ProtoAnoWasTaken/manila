@@ -1,0 +1,27 @@
+{
+    "schemaVersion": 1,
+    "id": "manila",
+    "version": "${version}",
+    "name": "Manila",
+    "description": "Configurable tabs and modules for world creation.",
+    "authors": [
+        "ProtoAno"
+    ],
+    "license": "LGPL-3.0-only",
+    "icon": "assets/manila/icon.png",
+    "environment": "client",
+    "entrypoints": {
+        "client": [
+            "com.protoano.manila.client.ManilaClient"
+        ]
+    },
+    "mixins": [
+        "manila.client.mixins.json"
+    ],
+    "depends": {
+        "fabricloader": ">=0.16.14",
+        "minecraft": "${minecraft}",
+        "java": ">=21",
+        "fabric-api": "*"
+    }
+}

@@ -1,0 +1,17 @@
+{
+    "manila.configure": "Manila Layout",
+    "manila.preset.default": "Default preset",
+    "manila.preset.chariot": "Chariot preset",
+    "manila.filename": "Layout filename (without .json)",
+    "manila.import": "Import layout",
+    "manila.export": "Export layout",
+    "manila.open_folder": "Open config folder",
+    "manila.reload": "Reload JSON",
+    "manila.previous_rows": "Previous rows",
+    "manila.next_rows": "Next rows",
+    "manila.rule.elytra_movement_check": "Elytra Movement Check",
+    "manila.rule.require_recipes": "Require Recipes",
+    "manila.edit": "Edit layout JSON",
+    "manila.save": "Save layout",
+    "manila.rule.explosion_drop_decay": "Explosion Drop Decay"
+}

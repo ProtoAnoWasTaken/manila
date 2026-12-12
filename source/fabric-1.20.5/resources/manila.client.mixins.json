@@ -1,0 +1,14 @@
+{
+    "required": true,
+    "package": "com.protoano.manila.mixin",
+    "compatibilityLevel": "JAVA_17",
+    "client": [
+        "CreateWorldScreenMixin",
+        "TabNavigationAccessor",
+        "TabButtonMixin",
+        "TabNavigationMixin"
+    ],
+    "injectors": {
+        "defaultRequire": 1
+    }
+}

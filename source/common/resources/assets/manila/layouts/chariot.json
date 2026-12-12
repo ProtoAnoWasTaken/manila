@@ -1,0 +1,37 @@
+{
+    "schemaVersion": 1,
+    "name": "Chariot",
+    "tabs": [
+        {
+            "name": "World",
+            "background": "minecraft:stone",
+            "rows": [
+                "world_name",
+                "seed_prompt",
+                "difficulty|cheats_toggle",
+                [
+                    {
+                        "id": "gamerules.mob_griefing"
+                    },
+                    {
+                        "id": "gamerules.fire_spread",
+                        "type": "boolean",
+                        "label": "Fire Spread",
+                        "onValue": 128,
+                        "offValue": 0
+                    }
+                ]
+            ]
+        },
+        {
+            "name": "More",
+            "rows": [
+                "world_type|customize_world",
+                "structures_gen",
+                "bonus_chest",
+                "game_rules_tab",
+                "datapacks_tab"
+            ]
+        }
+    ]
+}

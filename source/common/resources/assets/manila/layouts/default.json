@@ -1,0 +1,33 @@
+{
+    "schemaVersion": 1,
+    "name": "Default",
+    "tabs": [
+        {
+            "name": "Game",
+            "background": "minecraft:grass_block_top",
+            "rows": [
+                "world_name",
+                "game_mode",
+                "difficulty",
+                "cheats_toggle"
+            ]
+        },
+        {
+            "name": "World",
+            "rows": [
+                "world_type|customize_world",
+                "seed_prompt",
+                "structures_gen",
+                "bonus_chest"
+            ]
+        },
+        {
+            "name": "More",
+            "rows": [
+                "game_rules_tab",
+                "experiments_tab",
+                "datapacks_tab"
+            ]
+        }
+    ]
+}
